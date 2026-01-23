@@ -1,99 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <version>3.4.4</version>
-        <relativePath/> <!-- lookup parent from repository -->
+        <relativePath/>
     </parent>
+
     <groupId>com.yzan</groupId>
     <artifactId>yzan-ai-agent</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>yzan-ai-agent</name>
     <description>yzan-ai-agent</description>
-    <url/>
-    <licenses>
-        <license/>
-    </licenses>
-    <developers>
-        <developer/>
-    </developers>
-    <scm>
-        <connection/>
-        <developerConnection/>
-        <tag/>
-        <url/>
-    </scm>
+
     <properties>
         <java.version>21</java.version>
+
+        <!-- 统一 Spring AI 版本（BOM） -->
+        <spring-ai.version>1.1.2</spring-ai.version>
+
+        <!-- Alibaba DashScope Starter（与 1.1.x 线对齐） -->
+        <spring-ai-alibaba-dashscope.version>1.1.2.0</spring-ai-alibaba-dashscope.version>
+
+        <!-- 你原来的版本保留 -->
+        <hutool.version>5.8.37</hutool.version>
+        <knife4j.version>4.4.0</knife4j.version>
+        <dashscope-sdk.version>2.19.1</dashscope-sdk.version>
+        <langchain4j-dashscope.version>1.0.0-beta2</langchain4j-dashscope.version>
+        <lombok.version>1.18.36</lombok.version>
     </properties>
+
+    <!-- 用 BOM 统一 Spring AI 全家桶版本，避免同名 Bean 冲突 -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-bom</artifactId>
+                <version>${spring-ai.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
+        <!-- Web -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
-        <!--hutool工具库-->
+
+        <!-- hutool工具库 -->
         <dependency>
             <groupId>cn.hutool</groupId>
             <artifactId>hutool-all</artifactId>
-            <version>5.8.37</version>
+            <version>${hutool.version}</version>
         </dependency>
 
-        <!--knife4j-->
+        <!-- knife4j -->
         <dependency>
             <groupId>com.github.xiaoymin</groupId>
             <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
-            <version>4.4.0</version>
+            <version>${knife4j.version}</version>
         </dependency>
 
-        <!--阿里云百炼Api-->
-        <!-- https://mvnrepository.com/artifact/com.alibaba/dashscope-sdk-java -->
+        <!-- 阿里云百炼 SDK（顺带排除 slf4j-simple，避免 SLF4J 多 provider 警告） -->
         <dependency>
             <groupId>com.alibaba</groupId>
             <artifactId>dashscope-sdk-java</artifactId>
-            <version>2.19.1</version>
+            <version>${dashscope-sdk.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-simple</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
-        <!-- DashScope-->
+        <!-- Spring AI Alibaba DashScope（1.1.x 线） -->
         <dependency>
             <groupId>com.alibaba.cloud.ai</groupId>
             <artifactId>spring-ai-alibaba-starter-dashscope</artifactId>
-            <version>1.1.0.0-RC2</version>
+            <version>${spring-ai-alibaba-dashscope.version}</version>
         </dependency>
 
-        <!-- OpenAI (已注释，如需使用请取消注释并配置API key)-->
+        <!-- Ollama：用 Spring AI 1.1.x 的新 starter（版本由 spring-ai-bom 管） -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-model-ollama</artifactId>
+        </dependency>
+
+        <!-- OpenAI（需要再打开） -->
         <!--
         <dependency>
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-starter-model-openai</artifactId>
-            <version>1.1.0</version>
         </dependency>
         -->
 
-        <!-- https://mvnrepository.com/artifact/dev.langchain4j/langchain4j-community-dashscope -->
-        <!-- LangChain4j-->
+        <!-- LangChain4j DashScope（可保留，不影响 Spring AI 版本线） -->
         <dependency>
             <groupId>dev.langchain4j</groupId>
             <artifactId>langchain4j-community-dashscope</artifactId>
-            <version>1.0.0-beta2</version>
+            <version>${langchain4j-dashscope.version}</version>
         </dependency>
 
-        <!--ollama-->
-        <dependency>
-            <groupId>org.springframework.ai</groupId>
-            <artifactId>spring-ai-ollama-spring-boot-starter</artifactId>
-            <version>1.0.0-M6</version>
-        </dependency>
-
-
+        <!-- lombok -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.36</version>
+            <version>${lombok.version}</version>
             <optional>true</optional>
         </dependency>
+
+        <!-- test -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -101,7 +125,7 @@
         </dependency>
     </dependencies>
 
-    <!-- 阿里仓库，部分依赖未上传至Maven仓库-->
+    <!-- 一般情况下现在这些依赖都在 Central；保留也不影响 -->
     <repositories>
         <repository>
             <id>spring-milestones</id>
@@ -119,14 +143,17 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
+                    <release>${java.version}</release>
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
                         </path>
                     </annotationProcessorPaths>
                 </configuration>
             </plugin>
+
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
