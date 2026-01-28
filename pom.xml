@@ -26,7 +26,6 @@
         <!-- Alibaba DashScope Starter（与 1.1.x 线对齐） -->
         <spring-ai-alibaba-dashscope.version>1.1.2.0</spring-ai-alibaba-dashscope.version>
 
-        <!-- 你原来的版本保留 -->
         <hutool.version>5.8.37</hutool.version>
         <knife4j.version>4.4.0</knife4j.version>
         <dashscope-sdk.version>2.19.1</dashscope-sdk.version>
@@ -116,6 +115,21 @@
             <version>${lombok.version}</version>
             <optional>true</optional>
         </dependency>
+
+        <!-- 支持结构化输出 -->
+        <dependency>
+            <groupId>com.github.victools</groupId>
+            <artifactId>jsonschema-generator</artifactId>
+            <version>4.38.0</version>
+        </dependency>
+
+        <!-- 对话记忆持久化的序列化 -->
+        <dependency>
+            <groupId>com.esotericsoftware</groupId>
+            <artifactId>kryo</artifactId>
+            <version>5.6.2</version>
+        </dependency>
+
 
         <!-- test -->
         <dependency>
