@@ -1,4 +1,4 @@
-package com.yzan.yzanaiagent.rag;
+package com.yupi.yuaiagent.rag;
 
 import jakarta.annotation.Resource;
 import org.springframework.ai.chat.model.ChatModel;
@@ -14,7 +14,7 @@ import java.util.List;
 @Component
 public class MyKeywordEnricher {
 
-    @Resource(name = "dashScopeChatModel")
+    @Resource
     private ChatModel dashscopeChatModel;
 
     public List<Document> enrichDocuments(List<Document> documents) {
