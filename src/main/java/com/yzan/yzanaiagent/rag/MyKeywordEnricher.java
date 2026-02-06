@@ -1,4 +1,4 @@
-package com.yupi.yuaiagent.rag;
+package com.yzan.yzanaiagent.rag;
 
 import jakarta.annotation.Resource;
 import org.springframework.ai.chat.model.ChatModel;
