@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- 全部日志输出到 STDERR，避免污染 stdout (stdio 协议走 stdout) -->
+    <appender name="STDERR" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.err</target>
+        <encoder>
+            <!-- 关键：%ex{full} 输出完整堆栈 -->
+            <pattern>%d{HH:mm:ss.SSS} %-5level %logger{60} - %msg%n%ex{full}</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="STDERR"/>
+    </root>
+
+    <!-- 需要时打开更细 -->
+    <logger name="com.yzan" level="DEBUG"/>
+</configuration>

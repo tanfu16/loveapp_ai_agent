@@ -31,4 +31,6 @@ search-api:
 # 修改日志级别，查看 Spring AI 更多调用细节
 logging:
   level:
-    org.springframework.ai: DEBUG
+    org.springframework.ai.mcp: DEBUG
+    io.modelcontextprotocol: DEBUG
+    org.springframework.ai.tool: DEBUG

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "yzan-image-search-mcp-server": {
+      "command": "C:\\Users\\10159\\.jdks\\ms-21.0.9\\bin\\java.exe",
+      "args": [
+        "-Djava.net.preferIPv4Stack=true",
+        "-Dspring.ai.mcp.server.stdio=true",
+        "-Dspring.main.web-application-type=none",
+        "-Dspring.main.banner-mode=off",
+        "-jar",
+        "D:\\code\\JAVA\\yzan-image-search-mcp\\target\\yzan-image-search-mcp-0.0.1-SNAPSHOT.jar"
+      ]
+    }
+  }
+}
